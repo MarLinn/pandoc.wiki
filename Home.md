@@ -1,3 +1,24 @@
+Priority Features
+=================
+
+* Paragraphs
+* Headers
+* Lists
+* Basic styling (bold, ital, etc.)
+* Footnotes
+* Citations
+* Links (internal/external)
+
+The above should be considered the minimum-viable product.
+
+Then:
+
+* Blockquotes (depending on how complicated it is)
+* Tables (simple, no header)
+* Other as time permits / after first version released
+
+I'm curious about track changes and versions. How would those convert from ODT to another format like Markdown? 
+
 Possible Features
 =================
 
