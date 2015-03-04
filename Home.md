@@ -15,7 +15,7 @@ Then:
 
 * Blockquotes (depending on how complicated it is)
 * Tables (simple, no header)
-* Other as time permits / after first version released
+* Others as time permits / after first version released
 
 I'm curious about track changes and versions. How would those convert from ODT to another format like Markdown? 
 
