@@ -14,10 +14,13 @@ The above should be considered the minimum-viable product.
 Then:
 
 * Blockquotes (depending on how complicated it is)
+    * I will prepare some thoughts about this. (M)
 * Tables (simple, no header)
 * Others as time permits / after first version released
 
 I'm curious about track changes and versions. How would those convert from ODT to another format like Markdown? 
+ * I changed the [respective section](#versioning) to include some more information and thoughts about this. (M)
+
 
 Possible Features
 =================
@@ -358,8 +361,13 @@ General support for a general-index-feature in Pandoc has recently been
 requested on Pandocs issue tracker. It has not been thoroughly discussed
 yet though.
 
+Versioning
+==========
+
+Odt files offer two ways to track versions of a file:
+
 Tracked changes
-===============
+---------------
 
 Odt files can track changes of text, for example for reviews. The open
 office family of applications offers tools to track, review, accept, and
@@ -367,15 +375,22 @@ reject such changes.
 
 ###### Risks:
 
-None
+Pandoc is not built for this kind of feature, so some restrictions will apply (see the notes).
 
 ###### Chances:
 
 Pandoc already has support for the aequivalent feature in docx,
-including a command line option.
+including the command line option `--track-changes=accept|reject|all` (See the [reader options section](johnmacfarlane.net/pandoc/README.html#reader-options) in the user guide).
+
+###### Notes:
+
+The existing command line option shows what is possible : Basically, the reader selects or computes one version, assumes it to be the "right" one, and reports it to the rest of Pandoc. The odt reader could do the same or expand this method in two ways:
+
+- Finer grained handling (eg. selecting a version based on author and editing time)
+- Including all versions, but applying custom styling (eg. strike-out for deleted elements). This option is limited by the restricted styling offered by Pandoc, so a change containing already styled elements can easily create ambiguity.
 
 Versions
-========
+--------
 
 Odt files can contain other documents, including other odt files. This
 feature is exploited by some applications (namely the open office
@@ -392,6 +407,20 @@ This behaviour is not standardized.
 
 The open office family is to be expected to be quite compatible to each
 other
+
+###### Notes:
+
+The options are even more restricted than in the case of tracked changes.
+
+Notes on both methods:
+----------------------
+
+Looking at this from a larger perspective, there might be a better way in general. You're already using a versioning system, so it seems redundant to use a second or even a third one. Yet the ones integrated in odt could be seen as more user friendly, as the applications offer a nice user interface, automatic styling etc. (I personally think this to be true for tracked changes, but not for versions, but then I'm not your users.)
+
+My suggestion, then, if your users want to use odt versioning, would be this:
+
+We could use big parts of the yet-to-be odt reader code outside of Pandoc to extract a list of versions (of one or both kinds). This list could be used in your scripts to call Pandoc several times with different parameters to extract all versions, commiting each version individually. For each version, Pandoc could also create a "canonical" odt file of the original, containing only the data of this version. This would not be the most performant option, but it seems fairly achievable.
+
 
 Encryption
 ==========
