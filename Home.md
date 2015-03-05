@@ -380,7 +380,7 @@ Pandoc is not built for this kind of feature, so some restrictions will apply (s
 ###### Chances:
 
 Pandoc already has support for the aequivalent feature in docx,
-including the command line option `--track-changes=accept|reject|all` (See the [reader options section](johnmacfarlane.net/pandoc/README.html#reader-options) in the user guide).
+including the command line option `--track-changes=accept|reject|all` (See the [reader options section](http://johnmacfarlane.net/pandoc/README.html#reader-options) in the user guide).
 
 ###### Notes:
 
