@@ -13,8 +13,8 @@ The above should be considered the minimum-viable product.
 
 Then:
 
-* Blockquotes (depending on how complicated it is)
-    * I will prepare some thoughts about this. (M)
+* [Blockquotes](#block-quotes-and-code-blocks) (depending on how complicated it is)
+    * This should not be complicated to implement, but requires careful consideration which styles are to be interpreted as describing blockquotes. Suggestion: defining blockquotes as paragraphs whose style name matches `.*[qQ]uote.*`, and those whose indentation is even sligtly larger than the maximum indentation of all default styles.
 * Tables (simple, no header)
 * Others as time permits / after first version released
 
@@ -156,7 +156,13 @@ None
 ###### Notes:
 
 As with definition lists, if this feature is to be implemented, the
-styling would to use have to be discussed first.
+styling to use would have to be discussed first.
+
+Possible options for blockquotes: Interpret paragraphs as blockquotes ...
+ * ... if their style follows a certain naming pattern, eg. `Blockquote` or `.*quote`
+ * ... if their style has certain properties, eg. indentation or italics (indentation is defined in terms of padding, so a threshold would have to be guessed)
+ * ... which are surrounded by quotation marks
+ * Combine these approaches
 
 External links
 ==============
